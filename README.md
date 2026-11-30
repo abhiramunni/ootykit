@@ -45,3 +45,4 @@ Warm editorial palette (ivory paper, espresso ink, bronze, amber, terracotta), F
 - `ootykit-hero.webp`, `ootykit-flatlay.webp` — the two photos
 - `qa-test.js`, `inject.py`, `make-publish.py`, `split-publish.py`, `pubchunks/` — QA and publish tooling
 - `LICENSE` (MIT), `MANIFEST.txt`
+Live verified 30 Nov 2026: https://abhiramunni.github.io/ootykit/ renders (intro → hero → countdown → route, both photos). 67/67 jsdom QA assertions pass.
