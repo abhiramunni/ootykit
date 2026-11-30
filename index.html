@@ -309,3 +309,63 @@ footer b{color:var(--ink2)}
     <div class="clock"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f6cf8d" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
     <div>
       <h3>Leave Ooty by 5:00 PM on Sunday. No exceptions.</h3>
+      <p>The forest road through Mudumalai closes to private cars from <b>9 PM to 6 AM</b>. Miss the 5 PM exit and you wait at the check post till morning. The plan below is timed backwards from that deadline — and the countdown in the header counts down to it on Sunday.</p>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="navchips" aria-label="Sections">
+    <a href="#route">The Route</a><a href="#days">Day Plan</a><a href="#convoy">The Convoy</a><a href="#money">Money</a><a href="#packing">Packing</a><a href="#places">Places</a><a href="#guides">Guides</a>
+  </nav>
+
+  <!-- ROUTE -->
+  <section id="route">
+    <div class="sec-head"><span class="no">01 / THE ROAD</span><h2>The route, stop by stop</h2></div>
+    <p class="sec-sub">Kovoor &rarr; Mukkam &rarr; Nilambur &rarr; Nadukani Ghat &rarr; Gudalur &rarr; Ooty. Tap any stop for the note. Times include breakfast and tea stops.</p>
+    <div class="card pad">
+      <div class="tabs" role="tablist">
+        <button id="tabUp" class="on" type="button">Up &middot; Sat 19 Dec</button>
+        <button id="tabDown" type="button">Down &middot; Sun 20 Dec</button>
+      </div>
+      <div class="spine" id="spine"></div>
+      <p class="small muted" id="routeNote"></p>
+    </div>
+  </section>
+
+  <!-- DAY PLAN -->
+  <section id="days">
+    <div class="sec-head"><span class="no">02 / THE PLAN</span><h2>Two days, hour by hour</h2></div>
+    <p class="sec-sub">Tap a line when it's done. The ring fills as the day gets done — and anything you add from Places lands here too.</p>
+    <div class="card pad">
+      <div class="daybar">
+        <div class="tabs" role="tablist" style="margin:0">
+          <button id="dayTab1" class="on" type="button">Day 1 &middot; Sat 19 Dec</button>
+          <button id="dayTab2" type="button">Day 2 &middot; Sun 20 Dec</button>
+        </div>
+        <span style="flex:1"></span>
+        <div class="ringwrap">
+          <div class="ring" id="dayRing"></div>
+          <div><b id="dayCount">0 of 9 done</b><br><span class="small muted" id="dayLabel">Saturday in Ooty</span></div>
+        </div>
+      </div>
+      <div class="tl" id="dayList"></div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm" id="resetDay" type="button">Reset this day</button>
+        <span class="small muted" style="align-self:center">Added places appear at the end of the list, with a &times; to remove them.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVOY -->
+  <section id="convoy">
+    <div class="sec-head"><span class="no">03 / THE CONVOY</span><h2>Two cars, ten seats, no confusion</h2></div>
+    <p class="sec-sub">Tap a seat and type a name — it saves on this device. The driver sits first in each car. Both cars stay together at every stop.</p>
+    <div class="cars">
+      <div class="card car">
+        <h3>Verna 2012</h3>
+        <p class="meta">Petrol &middot; 16 km/l &middot; 5 seats &middot; the lead car</p>
+        <div id="seatsVerna"></div>
+      </div>
+      <div class="card car">
+        <h3>i10 2011</h3>
+        <p class="meta">Petrol &middot; 18 km/l &middot; 5 seats &middot; follows the Verna</p>
