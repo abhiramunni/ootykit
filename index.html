@@ -658,3 +658,68 @@ $('#spine').addEventListener('click',function(e){
 
 /* ---------- day plan ---------- */
 var dayTab=1;
+function dayItems(){
+  var base=dayTab===1?DAY1:DAY2;
+  var added=state.added.filter(function(a){return a.day===dayTab});
+  return base.concat(added.map(function(a){return {id:a.id,t:a.time,x:a.text,added:true}}));
+}
+function renderDay(){
+  $('#dayTab1').classList.toggle('on',dayTab===1);
+  $('#dayTab2').classList.toggle('on',dayTab===2);
+  var items=dayItems();
+  var doneMap=dayTab===1?state.day1:state.day2;
+  var done=items.filter(function(it){return doneMap[it.id]}).length;
+  var pct=items.length?done/items.length:0;
+  $('#dayRing').innerHTML=ringSVG(pct,58,6,'#c05b2e','#e7d7bd')+'<div class="n">'+Math.round(pct*100)+'%</div>';
+  $('#dayCount').textContent=done+' of '+items.length+' done';
+  $('#dayLabel').textContent=dayTab===1?'Saturday in Ooty':'Sunday — home by midnight';
+  $('#dayList').innerHTML=items.map(function(it){
+    var isDone=!!doneMap[it.id];
+    return '<div class="tli'+(isDone?' done':'')+'" data-id="'+esc(it.id)+'">'
+      +'<button class="ck" type="button" data-act="toggle" aria-label="Mark done">'+(isDone?CHECK:'')+'</button>'
+      +'<span class="tm">'+esc(it.t)+'</span>'
+      +'<span class="tx">'+(it.hot?'<b>LEAVE — </b>':'')+esc(it.x)+'</span>'
+      +(it.added?'<button class="del" type="button" data-act="del" aria-label="Remove">&times;</button>':'')
+      +'</div>';
+  }).join('');
+}
+$('#dayTab1').addEventListener('click',function(){dayTab=1;renderDay()});
+$('#dayTab2').addEventListener('click',function(){dayTab=2;renderDay()});
+$('#dayList').addEventListener('click',function(e){
+  var btn=e.target.closest('[data-act]'); if(!btn)return;
+  var row=e.target.closest('.tli'); var id=row.getAttribute('data-id');
+  if(btn.getAttribute('data-act')==='toggle'){
+    var map=dayTab===1?state.day1:state.day2;
+    if(map[id]){delete map[id]}else{map[id]=true}
+    save(); renderDay();
+  }else{
+    state.added=state.added.filter(function(a){return a.id!==id});
+    delete state.day1[id]; delete state.day2[id];
+    save(); renderDay(); toast('Removed from the day plan');
+  }
+});
+$('#resetDay').addEventListener('click',function(){
+  if(dayTab===1){state.day1={}}else{state.day2={}}
+  save(); renderDay(); toast('Day reset');
+});
+/* ---------- convoy seats ---------- */
+function renderSeats(){
+  [['Verna','verna'],['I10','i10']].forEach(function(pair){
+    var key=pair[1], el=document.getElementById('seats'+pair[0]);
+    el.innerHTML=state.seats[key].map(function(n,i){
+      return '<div class="seat"><span class="who">'+(i+1)+'</span>'
+        +'<input type="text" data-car="'+key+'" data-seat="'+i+'" value="'+esc(n)+'" placeholder="'+(i===0?'Driver — tap to name':'Empty seat — tap to name')+'" maxlength="30" aria-label="'+esc(pair[0])+' seat '+(i+1)+'">'
+        +(i===0?'<span class="drv">Driver</span>':'')+'</div>';
+    }).join('');
+  });
+}
+document.addEventListener('change',function(e){
+  var inp=e.target.closest('input[data-car]'); if(!inp)return;
+  state.seats[inp.getAttribute('data-car')][Number(inp.getAttribute('data-seat'))]=inp.value.trim();
+  state.samples=false; save(); renderRoster();
+});
+
+/* ---------- fuel ---------- */
+function renderFuel(){
+  var f=calcFuel();
+  $('#fuelKm').value=state.fuel.km;
