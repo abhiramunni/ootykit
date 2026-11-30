@@ -1,0 +1,9 @@
+OotyKit — Kovoor to Ooty, 19–20 Dec 2026
+
+index.html — the app (self-contained, photos embedded as base64)
+index-publish.html — the published file (photos as repo-root.webp files)
+ootykit-hero.webp, ootykit-flatlay.webp — the two AI-generated photos
+qa-test.js, inject.py, make-publish.py, split-publish.py, pubchunks/ — QA and publish tooling
+favicon.svg, LICENSE (MIT)
+
+QA: 67/67 jsdom assertions pass, node --check clean, zero uncaught JS errors.
