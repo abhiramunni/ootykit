@@ -421,3 +421,60 @@ footer b{color:var(--ink2)}
       <div class="packgrid" id="packGrid"></div>
       <div class="addrow">
         <input id="customPack" type="text" placeholder="Add something of your own…" maxlength="60" aria-label="Add a packing item">
+        <button class="btn primary" id="addPack" type="button">Add</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLACES -->
+  <section id="places">
+    <div class="sec-head"><span class="no">06 / THE PLACES</span><h2>Eight places worth the stop</h2></div>
+    <p class="sec-sub">Picked for a December weekend: clear mornings, dry days, and the toy train running again since 19 Nov. Add any place straight into Day 1 or Day 2.</p>
+    <div class="places" id="placeGrid"></div>
+  </section>
+
+  <!-- WEATHER -->
+  <section id="wx">
+    <div class="sec-head"><span class="no">07 / THE WEATHER</span><h2>December in Ooty, honestly</h2></div>
+    <p class="sec-sub">Long-term December averages for Ooty (IMD). Days are mild, nights are properly cold, and the month is mostly dry — the driest, clearest window before the Christmas rush.</p>
+    <div class="wx">
+      <div class="cell"><b>15–20&deg;C</b><span>Daytime — a light jacket is enough</span></div>
+      <div class="cell"><b>5–8&deg;C</b><span>Nights — thermals and a heavy jacket</span></div>
+      <div class="cell"><b>Mostly dry</b><span>~50 mm for the month; carry a light layer just in case</span></div>
+      <div class="cell"><b>Frost at dawn</b><span>Clear cold mornings can frost the low grounds — worth seeing once</span></div>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section id="guides">
+    <div class="sec-head"><span class="no">08 / GOOD TO KNOW</span><h2>Six things first-timers get wrong</h2></div>
+    <p class="sec-sub">Plain words, no jargon. Read these before Saturday morning.</p>
+    <div id="guideList"></div>
+  </section>
+
+  <!-- FLAT-LAY BAND -->
+  <div class="band">
+    <img src="ootykit-flatlay.webp" alt="Packed for the hills: jacket, thermos, map, camera and snacks" onerror="this.style.display='none'">
+    <div class="ov">
+      <h3>Pack the night before. The 4:30 AM start forgives nothing.</h3>
+      <p>Jacket, beanie, thermos, chargers, e-pass on your phone — laid out by the door on Friday night, so Saturday is just keys and go.</p>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <section id="settings">
+    <div class="sec-head"><span class="no">09 / SETTINGS</span><h2>Your trip, your device</h2></div>
+    <p class="sec-sub">Everything here lives only in this browser — no account, no server. Copy the summary to share it with the group.</p>
+    <div class="card pad">
+      <div class="setrow">
+        <button class="btn primary" id="copySum" type="button">Copy trip summary</button>
+        <button class="btn" id="removeSamples" type="button">Reset roster &amp; payments</button>
+        <button class="btn ghost" id="eraseAll" type="button">Erase everything</button>
+      </div>
+      <p class="small muted" style="margin-top:12px">Times, prices and rules were checked on 30 Nov 2026. Re-check the Nilgiris e-pass and the toy train the day before you leave — both rules have changed more than once this year.</p>
+    </div>
+  </section>
+
+  <footer>
+    <b>OotyKit</b> — built for the Kovoor &rarr; Ooty run, Sat 19 – Sun 20 Dec 2026.<br>
+    Route, weather and forest rules verified 30 Nov 2026. Prices are the trip's own plan numbers.<br>
