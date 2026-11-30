@@ -237,3 +237,75 @@ footer b{color:var(--ink2)}
   .statstrip{grid-template-columns:1fr 1fr}
   .cars,.budget,.packgrid{grid-template-columns:1fr}
   .places{grid-template-columns:1fr 1fr}
+  .wx{grid-template-columns:1fr 1fr}
+  .roster{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .places{grid-template-columns:1fr}
+  .cd .cell{min-width:64px;padding:8px 9px}
+  .cd .cell b{font-size:21px}
+  .hero .ph{height:78vw}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <svg class="mark" viewBox="0 0 100 70" aria-hidden="true">
+    <path d="M6 62 L34 18 L50 40 L64 14 L94 62"/>
+    <circle cx="78" cy="12" r="6"/>
+  </svg>
+  <h1 aria-label="OotyKit"><span>O</span><span>o</span><span>t</span><span>y</span><span>K</span><span>i</span><span>t</span></h1>
+  <p class="tag">Kovoor to the clouds — and back by midnight.</p>
+  <div class="bar"><i></i></div>
+  <p class="skip">Tap anywhere to skip</p>
+</div>
+
+<!-- HEADER -->
+<header class="top">
+  <div class="in">
+    <div class="logo">
+      <svg viewBox="0 0 100 70" aria-hidden="true"><path d="M6 62 L34 18 L50 40 L64 14 L94 62" fill="none" stroke="#c05b2e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="78" cy="12" r="7" fill="#e8a33d"/></svg>
+      Ooty<b>Kit</b>
+    </div>
+    <span class="pill">Sat 19 – Sun 20 Dec 2026</span>
+    <span class="sp"></span>
+    <button class="hbtn" id="copyTop">Copy trip summary</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="ph"><img src="ootykit-hero.webp" alt="Golden-hour road winding through misty Nilgiri tea gardens" onerror="this.style.display='none'"></div>
+    <div class="shade"></div>
+    <div class="cap">
+      <div class="kicker">Kovoor, Kozhikode &rarr; Ooty &middot; 2 days, 1 night</div>
+      <h1>Two days in the clouds. One plan, ten people, zero surprises.</h1>
+      <p class="sub">The Ooty run is locked: early-morning start on Saturday, a full day in the hills, and home by midnight on Sunday — before the forest road closes.</p>
+      <div class="cd" id="countdown" aria-live="polite">
+        <div class="cell"><b id="cdD">–</b><span>days</span></div>
+        <div class="cell"><b id="cdH">–</b><span>hours</span></div>
+        <div class="cell"><b id="cdM">–</b><span>mins</span></div>
+        <div class="cell"><b id="cdS">–</b><span>secs</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="statstrip">
+    <div class="stat"><b id="statDays">–</b><span>days to departure</span></div>
+    <div class="stat"><b>185 km</b><span>each way, via Nilambur</span></div>
+    <div class="stat"><b>&#8377;3,290</b><span>per person, all-in</span></div>
+    <div class="stat"><b>5–8&deg;C</b><span>nights in December</span></div>
+  </div>
+
+  <!-- FOREST ALERT -->
+  <div class="alert">
+    <div class="clock"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#f6cf8d" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+    <div>
+      <h3>Leave Ooty by 5:00 PM on Sunday. No exceptions.</h3>
