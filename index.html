@@ -478,3 +478,50 @@ footer b{color:var(--ink2)}
   <footer>
     <b>OotyKit</b> — built for the Kovoor &rarr; Ooty run, Sat 19 – Sun 20 Dec 2026.<br>
     Route, weather and forest rules verified 30 Nov 2026. Prices are the trip's own plan numbers.<br>
+    Drive safe. The hills will still be there tomorrow — the forest gate will not wait.
+  </footer>
+</div>
+
+<!-- COACH -->
+<div id="coach" role="dialog" aria-modal="true" aria-label="Quick tour">
+  <div class="box">
+    <div class="step" id="coachStep">Step 1 of 3</div>
+    <h3 id="coachTitle">The one deadline that matters</h3>
+    <p id="coachText">Everything in this app is timed backwards from one moment: leaving Ooty by 5:00 PM on Sunday, before the forest road closes at 9 PM.</p>
+    <div class="row">
+      <button class="btn ghost" id="coachSkip" type="button">Skip tour</button>
+      <button class="btn primary" id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- helpers ---------- */
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var CHECK='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+function inr(n){return '\u20B9'+Math.round(n).toLocaleString('en-IN')}
+function safeScroll(el){try{if(el&&el.scrollIntoView){el.scrollIntoView({behavior:'smooth',block:'start'})}}catch(e){}}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function read(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+function ringSVG(pct,size,stroke,color,track){
+  var r=(size-stroke)/2, c=2*Math.PI*r, off=c*(1-Math.max(0,Math.min(1,pct)));
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'
+    +'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="'+stroke+'"/>'
+    +'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg>';
+}
+
+/* ---------- data (checked 30 Nov 2026) ---------- */
+var DEPART=new Date(2026,11,19,4,30,0); /* Sat 19 Dec 2026, 04:30 */
+var LEAVE=new Date(2026,11,20,17,0,0);  /* Sun 20 Dec 2026, 17:00 */
+var ROUTE_UP=[
+ {km:0,  t:'04:30', name:'Kovoor, Kozhikode', note:'Wheels up. Both cars fuelled the night before, everyone in by 04:15. Headcount before the Verna pulls out.'},
+ {km:24, t:'05:05', name:'Mukkam', note:'Quick regroup at the junction. Both cars together, phones on, one group chat for the whole run.'},
+ {km:68, t:'06:50', name:'Nilambur', note:'Breakfast stop — hot appam and stew. Fill water bottles here; the ghat has no good stops.'},
+ {km:108,t:'08:40', name:'Nadukani Ghat', note:'Hairpins and forest on both sides. Slow and steady, no overtaking on blind bends, headlights on in the mist.'},
