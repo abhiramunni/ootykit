@@ -596,3 +596,65 @@ var GUIDES=[
  {t:'Where to eat on the way',b:'Saturday breakfast at <b>Nilambur</b> (appam and stew, early and hot). Tea at <b>Gudalur</b>. In Ooty, Commercial Road has the dinner options — eat early, because the town quiets down fast and Sunday is a long drive home. Carry the biscuits: the 4:30 AM start is before any shop opens.'},
  {t:'The toy train, back on track',b:'The Nilgiri Mountain Railway was stopped by landslides from 24 Oct to 18 Nov 2026 and is <b>running again</b>. A ride eats half a day, so it only fits if you drop something else — treat it as a bonus, not a must. Check the running status the day before; December fog can delay it.'}
 ];
+var BUDGET_DEF=[['fuel','Fuel','Petrol for both cars, round trip'],['stay','Stay','One night in Ooty, per person'],['food','Food','Two days of meals + snacks'],['tolls','Tolls & parking','Check posts, parking, small tolls'],['tickets','Tickets','Gardens, lake, tea factory, Pykara']];
+var MILEAGE={verna:16,i10:18};
+
+/* ---------- state ---------- */
+var KEY='ootykit-v1';
+function seed(){return {samples:true,
+  seats:{verna:['Abhi','','','',''],i10:['','','','','']},
+  day1:{},day2:{},added:[],
+  budget:{fuel:510,stay:600,food:1600,tolls:80,tickets:500},
+  paid:[false,false,false,false,false,false,false,false,false,false],
+  pack:{},customPack:[],fuel:{km:370,price:113.79}}}
+var state=read(KEY)||seed();
+function save(){store(KEY,state)}
+function rosterNames(){
+  var names=state.seats.verna.concat(state.seats.i10);
+  return names.map(function(n,i){return (n&&n.trim())?n.trim():'Traveller '+(i+1)});
+}
+function ppTotal(){var t=0;BUDGET_DEF.forEach(function(b){t+=Number(state.budget[b[0]])||0});return t}
+function calcFuel(){
+  var km=Number(state.fuel.km)||0, price=Number(state.fuel.price)||0;
+  var vL=km/MILEAGE.verna, iL=km/MILEAGE.i10;
+  var vC=vL*price, iC=iL*price, tot=vC+iC;
+  return {km:km,price:price,vL:vL,iL:iL,vC:vC,iC:iC,tot:tot,pp:tot/10};
+}
+
+/* ---------- countdown ---------- */
+function tick(){
+  var now=new Date(), target=now<LEAVE?DEPART:LEAVE;
+  var diff=Math.max(0,target-now);
+  var d=Math.floor(diff/86400000), h=Math.floor(diff/3600000)%24, m=Math.floor(diff/60000)%60, s=Math.floor(diff/1000)%60;
+  var pad=function(n){return (n<10?'0':'')+n};
+  $('#cdD').textContent=d; $('#cdH').textContent=pad(h); $('#cdM').textContent=pad(m); $('#cdS').textContent=pad(s);
+  $('#statDays').textContent=Math.floor(Math.max(0,DEPART-now)/86400000);
+}
+
+/* ---------- route ---------- */
+var routeDir='up';
+function renderRoute(){
+  var list=routeDir==='up'?ROUTE_UP:ROUTE_DOWN;
+  $('#tabUp').classList.toggle('on',routeDir==='up');
+  $('#tabDown').classList.toggle('on',routeDir==='down');
+  $('#spine').innerHTML=list.map(function(st,i){
+    return '<div class="stop'+(st.end?' end':'')+'" data-i="'+i+'">'
+      +'<div class="dot">'+(st.end?CHECK:(i+1))+'</div>'
+      +'<div class="body"><div class="row1"><b>'+esc(st.name)+'</b><span class="km">'+st.km+' km</span><span class="tm">'+esc(st.t)+'</span></div>'
+      +'<p>'+esc(st.note.split('.')[0])+'.</p>'
+      +'<div class="note">'+esc(st.note)+'</div>'
+      +'<span class="hint">Tap for the full note</span></div></div>';
+  }).join('');
+  $('#routeNote').textContent=routeDir==='up'
+    ? 'Up the hill: about 185 km and 7\u00BD hours with stops. The early start is the whole trick — you cross the ghat in good light.'
+    : 'Down the hill: about 185 km and 6\u00BE hours with stops. Leave at 5 PM and you are home around midnight, forest gate safely behind you.';
+}
+$('#tabUp').addEventListener('click',function(){routeDir='up';renderRoute()});
+$('#tabDown').addEventListener('click',function(){routeDir='down';renderRoute()});
+$('#spine').addEventListener('click',function(e){
+  var st=e.target.closest('.stop'); if(!st)return;
+  st.classList.toggle('open');
+});
+
+/* ---------- day plan ---------- */
+var dayTab=1;
