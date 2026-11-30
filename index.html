@@ -894,3 +894,45 @@ $('#eraseAll').addEventListener('click',function(){
 
 /* ---------- coach ---------- */
 var COACH=[
+ ['Step 1 of 3','The one deadline that matters','Everything in this app is timed backwards from one moment: leaving Ooty by 5:00 PM on Sunday, before the forest road closes at 9 PM.'],
+ ['Step 2 of 3','Two cars, one convoy','Tap a seat to name who sits where. The Verna leads, the i10 follows, and both cars stop together at Nilambur and Gudalur.'],
+ ['Step 3 of 3','The money is already agreed','₹3,290 a head — fuel, stay, food, tolls and tickets. Mark who has paid and the collected total keeps score.']
+];
+var coachStep=0;
+function showCoach(i){
+  coachStep=i;
+  $('#coachStep').textContent=COACH[i][0];
+  $('#coachTitle').textContent=COACH[i][1];
+  $('#coachText').textContent=COACH[i][2];
+  $('#coachNext').textContent=i===COACH.length-1?'Start planning':'Next';
+  $('#coach').classList.add('show');
+}
+function hideCoach(){$('#coach').classList.remove('show');store('ootykit-coach',true)}
+$('#coachNext').addEventListener('click',function(){
+  if(coachStep<COACH.length-1){showCoach(coachStep+1)}else{hideCoach()}
+});
+$('#coachSkip').addEventListener('click',hideCoach);
+
+/* ---------- intro ---------- */
+var seen=read('ootykit-seen');
+var introEl=$('#intro');
+function closeIntro(){
+  introEl.classList.add('gone');
+  store('ootykit-seen',true);
+  setTimeout(function(){introEl.style.display='none'},700);
+  if(!read('ootykit-coach')){setTimeout(function(){showCoach(0)},650)}
+}
+var introMs=seen?1200:3800;
+if(seen){introEl.querySelector('.bar i').style.animationDuration='1s'}
+setTimeout(closeIntro,introMs);
+introEl.addEventListener('click',closeIntro);
+introEl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){closeIntro()}});
+
+/* ---------- init ---------- */
+renderRoute(); renderDay(); renderSeats(); renderFuel(); renderBudget(); renderPack(); renderPlaces();
+tick(); setInterval(tick,1000);
+window.OotyKit={state:function(){return state},DEPART:DEPART,LEAVE:LEAVE,calcFuel:calcFuel,ppTotal:ppTotal,rosterNames:rosterNames,packItems:packItems,summaryText:summaryText};
+})();
+</script>
+</body>
+</html>
