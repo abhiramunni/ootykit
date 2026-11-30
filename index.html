@@ -781,3 +781,61 @@ function packItems(){
   state.customPack.forEach(function(c){list.push({id:c.id,x:c.text,g:'Your extras',custom:true})});
   return list;
 }
+function renderPack(){
+  var list=packItems();
+  var done=list.filter(function(it){return state.pack[it.id]}).length;
+  var pct=list.length?done/list.length:0;
+  $('#packRing').innerHTML=ringSVG(pct,58,6,'#c05b2e','#e7d7bd')+'<div class="n">'+Math.round(pct*100)+'%</div>';
+  $('#packCount').textContent=done+' of '+list.length+' packed';
+  var groups={};
+  list.forEach(function(it){(groups[it.g]=groups[it.g]||[]).push(it)});
+  $('#packGrid').innerHTML=Object.keys(groups).map(function(g){
+    return '<div class="pgroup"><h3>'+esc(g)+'</h3>'+groups[g].map(function(it){
+      var isDone=!!state.pack[it.id];
+      return '<div class="pitem'+(isDone?' done':'')+'" data-id="'+esc(it.id)+'"><span class="box">'+(isDone?CHECK:'')+'</span><span>'+esc(it.x)+'</span>'+(it.custom?'<button class="del" type="button" data-delpack="'+esc(it.id)+'" aria-label="Remove" style="margin-left:auto;border:none;background:none;color:var(--ink3);font-size:18px;padding:0 6px">&times;</button>':'')+'</div>';
+    }).join('')+'</div>';
+  }).join('');
+}
+$('#packGrid').addEventListener('click',function(e){
+  var del=e.target.closest('[data-delpack]');
+  if(del){
+    var id=del.getAttribute('data-delpack');
+    state.customPack=state.customPack.filter(function(c){return c.id!==id});
+    delete state.pack[id]; save(); renderPack(); return;
+  }
+  var item=e.target.closest('.pitem'); if(!item)return;
+  var pid=item.getAttribute('data-id');
+  if(state.pack[pid]){delete state.pack[pid]}else{state.pack[pid]=true}
+  save(); renderPack();
+});
+function addCustomPack(){
+  var inp=$('#customPack'), v=inp.value.trim();
+  if(!v){toast('Type an item first');return}
+  state.customPack.push({id:'c'+Date.now(),text:v});
+  inp.value=''; save(); renderPack(); toast('Added to packing');
+}
+$('#addPack').addEventListener('click',addCustomPack);
+$('#customPack').addEventListener('keydown',function(e){if(e.key==='Enter'){addCustomPack()}});
+
+/* ---------- places ---------- */
+function renderPlaces(){
+  $('#placeGrid').innerHTML=PLACES.map(function(p){
+    var added1=state.added.some(function(a){return a.place===p.id&&a.day===1});
+    var added2=state.added.some(function(a){return a.place===p.id&&a.day===2});
+    return '<div class="card place"><span class="when">'+esc(p.when)+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.x)+'</p>'
+      +'<div class="acts">'
+      +'<button class="btn sm" type="button" data-place="'+p.id+'" data-day="1"'+(added1?' disabled':'')+'>'+(added1?'In Day 1':'Add to Day 1')+'</button>'
+      +'<button class="btn sm" type="button" data-place="'+p.id+'" data-day="2"'+(added2?' disabled':'')+'>'+(added2?'In Day 2':'Add to Day 2')+'</button>'
+      +'</div></div>';
+  }).join('');
+}
+$('#placeGrid').addEventListener('click',function(e){
+  var btn=e.target.closest('[data-place]'); if(!btn||btn.disabled)return;
+  var p=PLACES.filter(function(x){return x.id===btn.getAttribute('data-place')})[0];
+  var day=Number(btn.getAttribute('data-day'));
+  state.added.push({id:'add-'+p.id+'-d'+day,place:p.id,day:day,time:day===1?'—':'—',text:p.name+' — '+p.when});
+  save(); renderPlaces();
+  dayTab=day; renderDay();
+  toast(p.name+' added to Day '+day);
+  safeScroll($('#days'));
+});
