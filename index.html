@@ -723,3 +723,61 @@ document.addEventListener('change',function(e){
 function renderFuel(){
   var f=calcFuel();
   $('#fuelKm').value=state.fuel.km;
+  $('#fuelPrice').value=state.fuel.price;
+  $('#fuelTable').innerHTML='<tr><th>Car</th><th>Litres</th><th>Cost</th></tr>'
+    +'<tr><td>Verna 2012 &middot; 16 km/l</td><td>'+f.vL.toFixed(2)+' L</td><td>'+inr(f.vC)+'</td></tr>'
+    +'<tr><td>i10 2011 &middot; 18 km/l</td><td>'+f.iL.toFixed(2)+' L</td><td>'+inr(f.iC)+'</td></tr>'
+    +'<tr class="tot"><td>Both cars, round trip</td><td>'+(f.vL+f.iL).toFixed(1)+' L</td><td>'+inr(f.tot)+'</td></tr>'
+    +'<tr><td>Per person (10 people)</td><td></td><td>'+inr(f.pp)+'</td></tr>';
+  var plan=Number(state.budget.fuel)||0;
+  var slack=Math.round(plan-f.pp);
+  $('#fuelNote').textContent='The budget keeps '+inr(plan)+' a head for fuel — '+(slack>=0?inr(slack)+' a head of slack on these numbers.':'short by '+inr(-slack)+' a head; bump the fuel line in Money.');
+}
+$('#fuelKm').addEventListener('input',function(){var v=Number(this.value);if(v>0){state.fuel.km=v;save();renderFuel()}});
+$('#fuelPrice').addEventListener('input',function(){var v=Number(this.value);if(v>0){state.fuel.price=v;save();renderFuel()}});
+
+/* ---------- money ---------- */
+function renderBudget(){
+  $('#budgetRows').innerHTML=BUDGET_DEF.map(function(b){
+    return '<div class="brow"><div class="nm">'+esc(b[1])+'<small>'+esc(b[2])+'</small></div>'
+      +'<span>&#8377;</span><input class="in" type="number" min="0" step="10" data-cat="'+b[0]+'" value="'+(Number(state.budget[b[0]])||0)+'" aria-label="'+esc(b[1])+' amount"></div>';
+  }).join('');
+  var pp=ppTotal();
+  $('#ppTotal').textContent=inr(pp);
+  $('#grpTotal').textContent=inr(pp*10);
+  $('#ppInline').textContent=pp.toLocaleString('en-IN');
+  renderRoster();
+}
+document.addEventListener('input',function(e){
+  var inp=e.target.closest('input[data-cat]'); if(!inp)return;
+  state.budget[inp.getAttribute('data-cat')]=Math.max(0,Number(inp.value)||0);
+  save();
+  var pp=ppTotal();
+  $('#ppTotal').textContent=inr(pp);
+  $('#grpTotal').textContent=inr(pp*10);
+  $('#ppInline').textContent=pp.toLocaleString('en-IN');
+  renderRoster(); renderFuel();
+});
+function renderRoster(){
+  var names=rosterNames(), pp=ppTotal();
+  $('#roster').innerHTML=names.map(function(n,i){
+    var initials=n.split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2).toUpperCase();
+    return '<div class="pay'+(state.paid[i]?' on':'')+'" data-i="'+i+'"><span class="av">'+esc(initials)+'</span><span class="nm">'+esc(n)+'</span><button class="tg" type="button" data-pay="'+i+'" aria-label="Toggle paid for '+esc(n)+'"></button></div>';
+  }).join('');
+  var count=state.paid.filter(Boolean).length;
+  $('#collected').textContent=inr(count*pp);
+  $('#remaining').textContent=inr((10-count)*pp);
+}
+$('#roster').addEventListener('click',function(e){
+  var btn=e.target.closest('[data-pay]'); if(!btn)return;
+  var i=Number(btn.getAttribute('data-pay'));
+  state.paid[i]=!state.paid[i]; state.samples=false; save(); renderRoster();
+});
+
+/* ---------- packing ---------- */
+function packItems(){
+  var list=[];
+  PACK.forEach(function(g){g.items.forEach(function(it){list.push({id:it.id,x:it.x,g:g.g})})});
+  state.customPack.forEach(function(c){list.push({id:c.id,x:c.text,g:'Your extras',custom:true})});
+  return list;
+}
