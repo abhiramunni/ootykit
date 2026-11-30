@@ -839,3 +839,58 @@ $('#placeGrid').addEventListener('click',function(e){
   toast(p.name+' added to Day '+day);
   safeScroll($('#days'));
 });
+/* ---------- guides ---------- */
+$('#guideList').innerHTML=GUIDES.map(function(g){
+  return '<details class="guide"><summary>'+esc(g.t)+'</summary><div class="gb">'+g.b+'</div></details>';
+}).join('');
+
+/* ---------- copy summary ---------- */
+function summaryText(){
+  var pp=ppTotal(), f=calcFuel(), names=rosterNames();
+  var d1done=DAY1.filter(function(it){return state.day1[it.id]}).length;
+  var d2done=DAY2.filter(function(it){return state.day2[it.id]}).length;
+  var packed=packItems().filter(function(it){return state.pack[it.id]}).length;
+  var paidN=state.paid.filter(Boolean).length;
+  return 'OOTY TRIP — Kovoor to Ooty, Sat 19 – Sun 20 Dec 2026\n'
+    +'10 people, 2 cars (Verna 2012 + i10 2011). 185 km each way via Nilambur–Gudalur.\n'
+    +'Depart Sat 04:30. LEAVE Ooty Sun 17:00 sharp — forest road closes 21:00–06:00. Home ~midnight.\n'
+    +'Budget: '+inr(pp)+' per person ('+inr(pp*10)+' group). Fuel '+inr(f.pp)+' pp computed ('+inr(f.tot)+' total).\n'
+    +'Paid: '+paidN+' of 10 ('+inr(paidN*pp)+' collected).\n'
+    +'Day 1 plan: '+d1done+'/'+DAY1.length+' done. Day 2 plan: '+d2done+'/'+DAY2.length+' done.\n'
+    +'Packing: '+packed+'/'+packItems().length+' packed.\n'
+    +'Seats — Verna: '+state.seats.verna.map(function(n,i){return n||'Seat '+(i+1)}).join(', ')+'. i10: '+state.seats.i10.map(function(n,i){return n||'Seat '+(i+1)}).join(', ')+'.';
+}
+function copyText(txt,msg){
+  function done(){toast(msg||'Copied')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,function(){fallback()});
+  }else{fallback()}
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      document.execCommand('copy');document.body.removeChild(ta);done();
+    }catch(e){toast('Copy did not work — select the text manually')}
+  }
+}
+$('#copySum').addEventListener('click',function(){copyText(summaryText(),'Trip summary copied')});
+$('#copyTop').addEventListener('click',function(){copyText(summaryText(),'Trip summary copied')});
+
+/* ---------- settings ---------- */
+$('#removeSamples').addEventListener('click',function(){
+  state.seats={verna:['Abhi','','','',''],i10:['','','','','']};
+  state.paid=[false,false,false,false,false,false,false,false,false,false];
+  state.samples=true; save(); renderSeats(); renderRoster();
+  toast('Roster and payments reset');
+});
+var eraseArm=false;
+$('#eraseAll').addEventListener('click',function(){
+  if(!eraseArm){eraseArm=true;this.textContent='Tap again to erase everything';setTimeout(function(){eraseArm=false;$('#eraseAll').textContent='Erase everything'},3000);return}
+  state=seed(); save();
+  eraseArm=false; this.textContent='Erase everything';
+  renderSeats(); renderFuel(); renderBudget(); renderPack(); renderPlaces(); renderDay(); renderRoute();
+  toast('Everything erased — fresh start');
+});
+
+/* ---------- coach ---------- */
+var COACH=[
